@@ -1,4 +1,4 @@
-"""PyTorch implementation of AdamO."""
+"""PyTorch implementation of AdamG."""
 
 import math
 from typing import Callable, Iterable, Optional, Tuple
@@ -7,7 +7,7 @@ import torch
 from torch import Tensor
 
 
-class AdamO(torch.optim.Optimizer):
+class AdamG(torch.optim.Optimizer):
     """Tuning-free Adam-style optimizer using a golden-step numerator.
 
     Args:
@@ -68,7 +68,7 @@ class AdamO(torch.optim.Optimizer):
                     continue
                 grad = param.grad
                 if grad.is_sparse:
-                    raise RuntimeError("AdamO does not support sparse gradients")
+                    raise RuntimeError("AdamG does not support sparse gradients")
                 if group["weight_decay"] != 0:
                     grad = grad.add(param, alpha=group["weight_decay"])
 
@@ -110,4 +110,3 @@ class AdamO(torch.optim.Optimizer):
                 param.addcdiv_(bias_corrected_avg, denominator, value=-step_size)
 
         return loss
-

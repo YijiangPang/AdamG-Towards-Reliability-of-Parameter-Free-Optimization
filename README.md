@@ -11,7 +11,7 @@ optimizer introduced in:
 
 Learning-rate tuning has a major effect on the practical performance of deep
 learning optimizers, but finding a good value can require many expensive
-training runs. Parameter-free optimizers aim to remove this search while
+training runs. This paper aim to remove this search while
 remaining competitive with the best manually tuned optimizer.
 
 The paper identifies an additional requirement for these methods:
@@ -26,23 +26,6 @@ paper's image-classification and language-model experiments, AdamG is more
 reliable than the evaluated parameter-free baselines and performs close to
 manually tuned Adam.
 
-## How AdamG works
-
-AdamG maintains Adam's exponential moving average of squared gradients `v`.
-At every update, it evaluates the golden-step numerator
-
-```text
-s(v) = 0.2 * v^0.24
-```
-
-and smooths it with a third exponential moving average `r`. Instead of placing
-`r` directly in the final update, AdamG uses it to scale the gradient entering
-the first-moment estimate. The resulting bias-corrected first moment is divided
-by Adam's bias-corrected second-moment denominator.
-
-The update is capped by the schedule `min(lr, 1/sqrt(t))`. With the default
-`lr=1`, AdamG is intended to be used without a task-specific learning-rate
-search.
 
 ## Quick install
 

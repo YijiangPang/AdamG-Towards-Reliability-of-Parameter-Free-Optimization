@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adamo-optimizer"
+version = "0.1.0"
+description = "A tuning-free Adam-style optimizer based on the golden step size"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Yijiang Pang" },
+  { name = "Shuyang Yu" },
+  { name = "Bao Hoang" },
+  { name = "Jiayu Zhou" },
+]
+dependencies = ["torch>=1.12"]
+
+[project.urls]
+Paper = "https://github.com/OWNER/AdamO"
+Source = "https://github.com/OWNER/AdamO"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

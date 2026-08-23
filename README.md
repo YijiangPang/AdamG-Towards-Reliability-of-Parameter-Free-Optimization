@@ -4,7 +4,8 @@ Minimal PyTorch implementation of **AdamG**, the Adam-style parameter-free
 optimizer introduced in:
 
 > Yijiang Pang, Shuyang Yu, Bao Hoang, and Jiayu Zhou. *Towards Reliability of
-> Parameter-Free Optimization*. 2026.
+> Parameter-Free Optimization*. Accepted at the 2026 SIAM International
+> Conference on Data Mining (SDM 2026).
 
 ## Paper in brief
 
@@ -93,9 +94,10 @@ The default configuration is the parameter-free setting used by the optimizer.
 
 ```bibtex
 @inproceedings{pang2026reliability,
-  title  = {Towards Reliability of Parameter-Free Optimization},
-  author = {Pang, Yijiang and Yu, Shuyang and Hoang, Bao and Zhou, Jiayu},
-  year   = {2026}
+  title     = {Towards Reliability of Parameter-Free Optimization},
+  author    = {Pang, Yijiang and Yu, Shuyang and Hoang, Bao and Zhou, Jiayu},
+  booktitle = {Proceedings of the 2026 SIAM International Conference on Data Mining},
+  year      = {2026}
 }
 ```
 
